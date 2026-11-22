@@ -1,0 +1,108 @@
+{
+  "name": "himelali/urlkit",
+  "description": "A modern, powerful and framework-independent PHP URL management toolkit with Static and Fluent APIs.",
+  "type": "library",
+  "keywords": [
+    "php",
+    "url",
+    "url-management",
+    "url-parser",
+    "url-builder",
+    "url-validator",
+    "url-manipulation",
+    "query-string",
+    "url-encoding",
+    "url-normalization",
+    "url-security",
+    "fluent-api",
+    "static-api",
+    "laravel",
+    "symfony",
+    "himelali"
+  ],
+  "homepage": "https://github.com/himelali/urlkit",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Md. Himel Ali",
+      "email": "himelali@gmail.com",
+      "homepage": "https://himelali.com",
+      "role": "Developer"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/himelali/urlkit/issues",
+    "source": "https://github.com/himelali/urlkit",
+    "docs": "https://github.com/himelali/urlkit#readme"
+  },
+  "require": {
+    "php": "^8.2"
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.0",
+    "guzzlehttp/guzzle": "^7.0 || ^8.0",
+    "orchestra/testbench": "^10.0 || ^11.0",
+    "phpstan/phpstan": "^2.0",
+    "phpunit/phpunit": "^11.0 || ^12.0",
+    "squizlabs/php_codesniffer": "^3.13 || ^4.0",
+    "symfony/config": "^6.4 || ^7.0 || ^8.0",
+    "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+    "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0",
+    "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
+    "symfony/yaml": "^6.4 || ^7.0 || ^8.0"
+  },
+  "suggest": {
+    "ext-intl": "Required for advanced international domain name and Unicode support.",
+    "ext-mbstring": "Recommended for Unicode-aware string operations.",
+    "symfony/http-foundation": "Required for optional Symfony HTTP integration.",
+    "illuminate/support": "Required for optional Laravel integration.",
+    "guzzlehttp/guzzle": "Required for optional HTTP diagnostics and remote URL checking."
+  },
+  "autoload": {
+    "psr-4": {
+      "Himelali\\URLKit\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Himelali\\URLKit\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit",
+    "test:coverage": "phpunit --coverage-html coverage",
+    "analyse": "phpstan analyse src --level=max",
+    "format": "php-cs-fixer fix",
+    "format:check": "php-cs-fixer fix --dry-run --diff",
+    "lint": "phpcs",
+    "lint:fix": "phpcbf",
+    "psl:update": "@php bin/update-public-suffix-list.php",
+    "check": [
+      "@format:check",
+      "@lint",
+      "@analyse",
+      "@test"
+    ]
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {},
+    "preferred-install": "dist",
+    "optimize-autoloader": true
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "1.x-dev"
+    },
+    "laravel": {
+      "providers": [
+        "Himelali\\URLKit\\Integrations\\Laravel\\URLKitServiceProvider"
+      ],
+      "aliases": {
+        "UrlKit": "Himelali\\URLKit\\UrlKit"
+      }
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
