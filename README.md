@@ -20,7 +20,7 @@ UrlKitBuilder::make('https://example.com/products?page=1&sort=latest')
     ->toString(); // => 'https://shop.example.com/products?page=2'
 ```
 
-Himelali URLKit parses URLs strictly (RFC 3986), never repairs malformed input silently, keeps
+`URLKit` parses URLs strictly (RFC 3986), never repairs malformed input silently, keeps
 every value object immutable, and treats security as a first-class concern: SSRF and open-redirect
 protection, safe link sanitization and tamper-proof signed URLs.
 
